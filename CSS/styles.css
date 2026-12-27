@@ -92,3 +92,29 @@ input:focus,select:focus,textarea:focus,a:focus-visible,.btn:focus-visible{outli
 @media(max-width:820px){nav{flex-wrap:wrap}.hero,.split{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.badges .wrap{grid-template-columns:1fr 1fr}.links{display:flex;order:3;flex:0 0 100%;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}.proof,.gal{grid-template-columns:1fr}.update-feature,.update-cards{grid-template-columns:1fr}.update-facts{grid-template-columns:1fr 1fr}.footer-main{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}.footer-bottom{padding-right:0;padding-bottom:70px}.road{aspect-ratio:16/10}}
 @media(max-width:560px){.footer-main{grid-template-columns:1fr}.footer-brand{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@keyframes rise-in {
+  from { opacity:0; transform:translateY(14px) }
+  to { opacity:1; transform:translateY(0) }
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  main > :not(.hero), .hero > div {
+    animation:rise-in 1s cubic-bezier(.2,.7,.3,1) backwards;
+  }
+  .hero > .road, main > :nth-child(2) { animation-delay:90ms }
+  main > :nth-child(n+3) { animation-delay:160ms }
+  .links a, .site-footer a { transition:color 1s ease-in-out, border-color 1s ease-in-out }
+  .btn, .wa, .card, .gal figure { transition:transform 1s ease-in-out, box-shadow 1s ease-in-out }
+  .road img { transition:transform 1s ease-in-out }
+
+  @media (hover:hover) {
+    .links a:hover { color:var(--gold) }
+    .btn:hover, .wa:hover, .card:hover, .gal figure:hover {
+      transform:translateY(-3px);
+      box-shadow:0 8px 20px #0003;
+    }
+    .road:hover img { transform:scale(1.035) }
+  }
+  .btn:active, .wa:active { transform:scale(.98) }
+}
